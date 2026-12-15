@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3344
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.medicalsecretarialschedulingfiling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3344")
+  (:iri-base "https://itonami.cloud/ns/medical-secretarial-scheduling-filing#")
+
+  (class :medical-secretarial-scheduling-filing/AppointmentSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:medical-secretarial-scheduling-filing/DomainGovernedArtifact])
+    (:primary-key :medical-secretarial-scheduling-filing/slotId)
+    (:required [:medical-secretarial-scheduling-filing/slotId :medical-secretarial-scheduling-filing/scheduledDate :medical-secretarial-scheduling-filing/durationMinutes :medical-secretarial-scheduling-filing/status :medical-secretarial-scheduling-filing/isConfirmed :medical-secretarial-scheduling-filing/officeId])
+    (:invariant "The actor must follow the state-graph sequence :intake -> :advise -> :govern -> :decide -> :commit with optional :request-approval and :hold")
+    (:meaning "governed-actor"))
+
+  (class :medical-secretarial-scheduling-filing/ChartFilingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:medical-secretarial-scheduling-filing/DomainGovernedArtifact])
+    (:primary-key :medical-secretarial-scheduling-filing/filingId)
+    (:required [:medical-secretarial-scheduling-filing/filingId :medical-secretarial-scheduling-filing/chartReference :medical-secretarial-scheduling-filing/filingStatus :medical-secretarial-scheduling-filing/lastUpdated :medical-secretarial-scheduling-filing/isOverdue :medical-secretarial-scheduling-filing/officeId :medical-secretarial-scheduling-filing/slotId])
+    (:invariant "The advisor must produce a recommendation before the governor evaluates the decision.")
+    (:meaning "advisory-node"))
+
+  (class :medical-secretarial-scheduling-filing/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:medical-secretarial-scheduling-filing/DomainGovernedArtifact])
+    (:primary-key :medical-secretarial-scheduling-filing/policyId)
+    (:required [:medical-secretarial-scheduling-filing/policyId :medical-secretarial-scheduling-filing/ruleName :medical-secretarial-scheduling-filing/severity :medical-secretarial-scheduling-filing/isActive :medical-secretarial-scheduling-filing/lastModified])
+    (:invariant "No action may be committed without passing through the governor's policy evaluation.")
+    (:meaning "governance-gate"))
+
+  (class :medical-secretarial-scheduling-filing/PracticeOffice
+    (:extends [:kotoba/Resource])
+    (:implements [:medical-secretarial-scheduling-filing/DomainGovernedArtifact])
+    (:primary-key :medical-secretarial-scheduling-filing/officeId)
+    (:required [:medical-secretarial-scheduling-filing/officeId :medical-secretarial-scheduling-filing/officeName :medical-secretarial-scheduling-filing/licenseType :medical-secretarial-scheduling-filing/isActive :medical-secretarial-scheduling-filing/foundedDate])
+    (:invariant "Each practice office must maintain its own scheduling and filing records independently of external SaaS.")
+    (:meaning "domain-root"))
+
+  (class :medical-secretarial-scheduling-filing/ActorExecutionLog
+    (:extends [:kotoba/Resource])
+    (:implements [:medical-secretarial-scheduling-filing/DomainGovernedArtifact])
+    (:primary-key :medical-secretarial-scheduling-filing/logId)
+    (:required [:medical-secretarial-scheduling-filing/logId :medical-secretarial-scheduling-filing/graphState :medical-secretarial-scheduling-filing/timestamp :medical-secretarial-scheduling-filing/isApproved :medical-secretarial-scheduling-filing/escalationLevel :medical-secretarial-scheduling-filing/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit log entry recording each step of the MedicalSecretaryActor state-graph execution."))
+
+  (relation :medical-secretarial-scheduling-filing/practiceOfficeHasAppointmentSlots
+    (:from :medical-secretarial-scheduling-filing/PracticeOffice)
+    (:to :medical-secretarial-scheduling-filing/AppointmentSlot)
+    (:foreign-key :medical-secretarial-scheduling-filing/officeId))
+
+  (relation :medical-secretarial-scheduling-filing/practiceOfficeHasChartFilingRecords
+    (:from :medical-secretarial-scheduling-filing/PracticeOffice)
+    (:to :medical-secretarial-scheduling-filing/ChartFilingRecord)
+    (:foreign-key :medical-secretarial-scheduling-filing/officeId))
+
+  (relation :medical-secretarial-scheduling-filing/governorPolicyGovernsActorExecution
+    (:from :medical-secretarial-scheduling-filing/GovernorPolicy)
+    (:to :medical-secretarial-scheduling-filing/ActorExecutionLog)
+    (:foreign-key :medical-secretarial-scheduling-filing/policyId))
+
+  (relation :medical-secretarial-scheduling-filing/appointmentSlotRelatedToChartFiling
+    (:from :medical-secretarial-scheduling-filing/AppointmentSlot)
+    (:to :medical-secretarial-scheduling-filing/ChartFilingRecord)
+    (:foreign-key :medical-secretarial-scheduling-filing/slotId))
+
+  (action :medical-secretarial-scheduling-filing/confirm-appointment-slot
+    (:target :medical-secretarial-scheduling-filing/AppointmentSlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a pending appointment slot, updating its status and setting the confirmed flag."))
+
+  (action :medical-secretarial-scheduling-filing/update-chart-filing-status
+    (:target :medical-secretarial-scheduling-filing/ChartFilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the filing status of a patient chart record and refreshes the last-updated timestamp."))
+
+  (action :medical-secretarial-scheduling-filing/toggle-governor-policy
+    (:target :medical-secretarial-scheduling-filing/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates or deactivates a governor policy rule to gate or ungate actor decisions."))
+
+  (action :medical-secretarial-scheduling-filing/register-practice-office
+    (:target :medical-secretarial-scheduling-filing/PracticeOffice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new independent medical secretarial practice office in the ontology."))
+
+  (action :medical-secretarial-scheduling-filing/log-actor-state-transition
+    (:target :medical-secretarial-scheduling-filing/ActorExecutionLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a state-graph transition in the MedicalSecretaryActor execution audit log."))
+
+)
