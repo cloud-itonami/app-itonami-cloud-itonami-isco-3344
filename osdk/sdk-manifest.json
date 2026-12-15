@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-334-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3344",
+  "ontologySha256": "5a60509bfbb80da452f44c8ce9bc85c57ea337233f93295100f4bc463aed6d33",
+  "ontologyMetadataSha256": "4d0158f225f43a8c90590da8dbcd584f7ee2e037d53278608c63f99a35f60c3e",
+  "sdkTreeSha256": "d08e78483b20d53e89f466c4b285c4543070b18d2cb10d01b16abbdb5a95450b",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9b40679f0e454f7d059c57dfb0d51c713ec54bd53e51c23190942c895cf54e0b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4e5aa2e960127a70dd17b90d6b8ca0a5f47d095cb14bb5f3255cac6c5cc5dec4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b92ab643f0b311d1e61773923e578d03dd68765015dea8115dd8a2591c009ffe"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmAppointmentSlot.ts",
+      "sha256": "a4fc8f74c97e3fed9ed81e0ed058497e8486cf1591c6556cdaaa15daec30430d"
+    },
+    {
+      "path": "sdk/ontology/actions/logActorStateTransition.ts",
+      "sha256": "a0f324d770f59dd316a7cf521dd64f388950b74d032e726a989f654e7d557053"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPracticeOffice.ts",
+      "sha256": "b7c4ed95fdfd553a0087c0695cba27b3479fdaf3f7c7d978d9839327898e3cbf"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleGovernorPolicy.ts",
+      "sha256": "962eddfb7dabf3abd484e18dce05b854a185ea5a664c7c1d10c38500703dfbbf"
+    },
+    {
+      "path": "sdk/ontology/actions/updateChartFilingStatus.ts",
+      "sha256": "50e33eb280bca1d080a3f17578dbd658e60c2fdb8f57249f9e5f73b79fe1fc91"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7c0f337fd62e4dc6c895682e1246ac19fcc4fcd78c99c684407ff5afbcc73717"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "67db56eaff71fe107af4828e9b267f7e733f099fd4115b64c496efca512364b8"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorExecutionLog.ts",
+      "sha256": "cd29d54b8971c2bd4a24ae933c2ff58f8e75e0a0d9b75b03bdf9024ff6788bc5"
+    },
+    {
+      "path": "sdk/ontology/objects/AppointmentSlot.ts",
+      "sha256": "e29e27ee9ccaa8b334c8275bed560f3a302444a8e7d30489426691756fdbde9b"
+    },
+    {
+      "path": "sdk/ontology/objects/ChartFilingRecord.ts",
+      "sha256": "6e67d39b7cbe635ffd4549b24997521fb86c600d62fd754d130ea6858ed37640"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "a330e36762e2e748404eff4c37ffa31ffdefeec2d9c263f55709b93f0794aebe"
+    },
+    {
+      "path": "sdk/ontology/objects/PracticeOffice.ts",
+      "sha256": "255a126e159cd0bb44f95389bc78ea4bbc2fc7407d544be4495fa4b3bd2b6271"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
