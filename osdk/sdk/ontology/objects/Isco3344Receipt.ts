@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AppointmentSlot } from './AppointmentSlot.js';
-import type { ChartFilingRecord } from './ChartFilingRecord.js';
+import type { Isco3344SchemeEntry } from './Isco3344SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PracticeOffice {
+export namespace Isco3344Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'foundedDate'
     | 'governanceStatus'
-    | 'isActive'
-    | 'licenseType'
-    | 'officeId'
-    | 'officeName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly appointmentSlots: AppointmentSlot.ObjectSet;
-    readonly chartFilingRecords: ChartFilingRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3344SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,39 +64,45 @@ export namespace PracticeOffice {
     /**
      *   property status: active
      *
-     *   display name: 'FoundedDate'
-     */
-    readonly foundedDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'ReceiptId'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OfficeId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly officeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OfficeName'
+     *   display name: 'RootCid'
      */
-    readonly officeName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,38 +115,44 @@ export namespace PracticeOffice {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PracticeOffice, PracticeOffice.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3344Receipt, Isco3344Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeOffice.Props = keyof PracticeOffice.Props,
-  > = $Osdk.Instance<PracticeOffice, OPTIONS, K>;
+    K extends keyof Isco3344Receipt.Props = keyof Isco3344Receipt.Props,
+  > = $Osdk.Instance<Isco3344Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeOffice.Props = keyof PracticeOffice.Props,
+    K extends keyof Isco3344Receipt.Props = keyof Isco3344Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PracticeOffice extends $ObjectTypeDefinition {
+export interface Isco3344Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PracticeOffice';
-  primaryKeyApiName: 'officeId';
+  apiName: 'Isco3344Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PracticeOffice.ObjectSet;
-    props: PracticeOffice.Props;
-    linksType: PracticeOffice.Links;
-    strictProps: PracticeOffice.StrictProps;
-    requiredProps: 'officeId';
-    apiName: 'PracticeOffice';
-    description: 'An independent medical secretarial scheduling and filing coordination practice office.';
-    displayName: 'Practice Office';
+    objectSet: Isco3344Receipt.ObjectSet;
+    props: Isco3344Receipt.Props;
+    linksType: Isco3344Receipt.Links;
+    strictProps: Isco3344Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3344Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3344.';
+    displayName: 'ISCO-3344 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +160,24 @@ export interface PracticeOffice extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      appointmentSlots: $ObjectMetadata.Link<AppointmentSlot, true>;
-      chartFilingRecords: $ObjectMetadata.Link<ChartFilingRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3344SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'officeId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,39 +199,45 @@ export interface PracticeOffice extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FoundedDate'
-       */
-      foundedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'ReceiptId'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficeId'
+       *   display name: 'RepositoryAnchorId'
        */
-      officeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OfficeName'
+       *   display name: 'RootCid'
        */
-      officeName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,22 +250,28 @@ export interface PracticeOffice extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PracticeOffice';
+    rid: 'ri.Isco3344Receipt';
     status: 'ACTIVE';
-    titleProperty: 'officeId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PracticeOffice = {
+export const Isco3344Receipt = {
   type: 'object',
-  apiName: 'PracticeOffice',
+  apiName: 'Isco3344Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'officeId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PracticeOffice',
+    rid: 'ri.Isco3344Receipt',
   },
-} satisfies PracticeOffice & { internalDoNotUseMetadata: { rid: string } } as PracticeOffice;
+} satisfies Isco3344Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3344Receipt;

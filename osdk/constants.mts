@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3344" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-334-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.medicalsecretarialschedulingfiling" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3344" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3344" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Medical Secretarial Scheduling & Filing Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an independent medical secretarial scheduling and filing coordination practice governed by a governor-gated actor that manages appointment coordination and chart-filing-status logistics." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/medical-secretarial-scheduling-filing-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3344 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3344: cloud-itonami-isco-3344" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3344ToRepositoryAnchor",
+    "fromObject": "Isco3344SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3344ToCanonicalParent",
+    "fromObject": "Isco3344SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3344-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "AppointmentSlot": "slotId",
-  "ChartFilingRecord": "filingId",
-  "GovernorPolicy": "policyId",
-  "PracticeOffice": "officeId",
-  "ActorExecutionLog": "logId"
+  "Isco3344SchemeEntry": "schemeEntryId",
+  "Isco3344ConceptNode": "conceptNodeId",
+  "Isco3344CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3344Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "confirm-appointment-slot": {
-    "objectType": "AppointmentSlot",
-    "primaryKey": "slotId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3344SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "update-chart-filing-status": {
-    "objectType": "ChartFilingRecord",
-    "primaryKey": "filingId"
+  "register-concept-node": {
+    "objectType": "Isco3344ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "toggle-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "policyId"
-  },
-  "register-practice-office": {
-    "objectType": "PracticeOffice",
-    "primaryKey": "officeId"
-  },
-  "log-actor-state-transition": {
-    "objectType": "ActorExecutionLog",
-    "primaryKey": "logId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3344CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
